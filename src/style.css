@@ -28,7 +28,7 @@
 @media(max-width:700px){.hero{min-height:100svh}.experience .section-heading{flex-direction:column;gap:8px}.experience .section-heading>.quiet-link{position:static}.connect-dialog{padding:28px 24px}}
 @media(hover:none),(pointer:coarse){.motion-cursor{display:none}}
 
-.connect-dialog>div{position:relative}
+.connect-dialog>.connect-panel{position:relative}
 
 /* Viewport-sized dialog host keeps the top-layer cursor aligned. */
 .connect-dialog{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:20px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}

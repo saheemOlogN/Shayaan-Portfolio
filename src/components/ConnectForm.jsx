@@ -28,7 +28,7 @@ export function MotionCursor({ target }) {
       window.removeEventListener('pointermove', move); window.removeEventListener('blur', hide);
       document.documentElement.removeEventListener('pointerleave', hide); media.removeEventListener('change', hide); hide();
     };
-  }, [x, y, smoothX, smoothY, reduced, target]);
+  }, [x, y, smoothX, smoothY, reduced]);
   return createPortal(<motion.div className="motion-cursor" aria-hidden="true"
     style={{ x: smoothX, y: smoothY }}
     animate={{ opacity: visible ? 1 : 0, scale: interactive ? 2.2 : 1 }}
