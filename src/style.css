@@ -29,3 +29,21 @@
 @media(hover:none),(pointer:coarse){.motion-cursor{display:none}}
 
 .connect-dialog>div{position:relative}
+
+/* Viewport-sized dialog host keeps the top-layer cursor aligned. */
+.connect-dialog{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:20px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.connect-dialog[open]{display:grid;place-items:center}
+.connect-dialog .connect-panel{position:relative;width:min(440px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;padding:38px 30px 30px;border:1px solid #ffffff26;border-radius:26px;background:#171719;box-shadow:0 30px 100px #0009}
+.connect-dialog .dialog-close{top:12px;right:12px;width:36px;height:36px}
+.connect-dialog::backdrop{background:#0009;backdrop-filter:blur(12px);animation:contact-backdrop-in .25s ease-out}
+.connect-dialog[data-closing]::backdrop{animation:contact-backdrop-out .22s ease-in forwards}
+.motion-cursor{left:0;top:0;will-change:transform;mix-blend-mode:normal;box-shadow:0 0 0 1px #0005}
+.form-error{color:#ffb4b4;font-size:14px}
+@keyframes contact-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes contact-backdrop-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+.button,.nav-contact,.dialog-close{transition:background .25s ease,color .25s ease,box-shadow .25s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.button:active,.nav-contact:active,.dialog-close:active{transform:scale(.97)}
+.connect-dialog input,.connect-dialog textarea{transition:border-color .2s ease,background .2s ease}
+}
+@media(max-width:700px){.connect-dialog{padding:16px}.connect-dialog .connect-panel{padding:38px 24px 26px;max-height:calc(100dvh - 32px)}}

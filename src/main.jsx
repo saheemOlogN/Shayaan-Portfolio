@@ -80,7 +80,7 @@ function App() {
       <nav id="navigation" className={menu ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
         {['About', 'Ventures', 'Experience'].map(label => <a key={label} className={active === label.toLowerCase() ? 'active' : ''} href={'#' + label.toLowerCase()} onClick={() => setMenu(false)}>{label}</a>)}
       </nav>
-      <a className="nav-contact" href="#contact" onClick={() => setMenu(false)}>Let’s talk <ArrowUpRight size={15}/></a>
+      <button className="nav-contact" type="button" onClick={() => { setMenu(false); setConnectOpen(true); }}>Let’s talk <ArrowUpRight size={15}/></button>
       <button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-controls="navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={20}/> : <Menu size={20}/>}</button>
     </header>
     <main id="main">
